@@ -44,6 +44,21 @@ Run the generator's offline regression tests with:
 cd tests && pytest test_generate_fingerprints.py -q
 ```
 
+The dated Windows desktop bundle in `profiles/windows-20261218.json` keeps
+two independent real-browser captures for Chrome 159, Edge 159, and Firefox 162.
+`test_desktop_profiles.py` checks both raw ClientHello records and the captured
+HTTP/2 settings, headers, pseudo-header order, window update, and priority
+against the generated profiles. It also checks wrappers, test registrations,
+and the exported C presets in `patches/curl.patch`. No browser installation,
+packet sniffer, built binary, or Internet access is needed for these regressions:
+
+```sh
+cd tests && python -m pytest test_generate_fingerprints.py test_desktop_profiles.py -q
+```
+
+On Windows, use Python UTF-8 mode (`PYTHONUTF8=1`) when running the existing
+CSV/BOM generator regression tests under a non-UTF-8 system locale.
+
 ## Running the tests
 
 The tests assume that you've built `curl-impersonate` docker image before (see [Building from source](https://github.com/lwthiker/curl-impersonate#building-from-source)).
@@ -60,10 +75,10 @@ This simply runs `pytest` in the container. You can pass additional flags to `py
 
 ### Windows fingerprint smoke test
 
-The Windows build workflow checks both Chrome 152 profiles and Chrome 154 on
-x86_64, i686, and ARM64 against their YAML signatures, including trust-anchor
-contents and ordering policy. It captures the TLS record with a loopback
-socket, so it needs no packet sniffer, administrator privileges, or external
+The Windows build workflow checks both Chrome 152 profiles, Chrome 154,
+Chrome 159, Edge 159, and Firefox 162 on x86_64, i686, and ARM64 against
+their YAML signatures, including trust-anchor contents and ordering policy.
+It captures the TLS record with a loopback socket, so it needs no packet sniffer, administrator privileges, or external
 service. This smoke test covers TLS only; the full Linux suite continues to
 check HTTP/2 and HTTP/3 as well.
 

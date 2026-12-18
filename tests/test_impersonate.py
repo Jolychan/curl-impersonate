@@ -405,7 +405,10 @@ def test_redirect_policy(pytestconfig: pytest.Config, mode: str, host: str) -> N
         assert requests == ["/start", "/end"]
 
 
-@pytest.mark.parametrize("profile", ["chrome152", "chrome152_macos", "chrome154"])
+@pytest.mark.parametrize("profile", [
+    "chrome152", "chrome152_macos", "chrome154",
+    "chrome159", "edge159", "firefox162",
+])
 def test_tls_client_hello_smoke(
     pytestconfig: pytest.Config, browser_signatures: BrowserSignatures, profile: str
 ) -> None:

@@ -30,10 +30,12 @@ extended list as an API on `impersonate.pro <https://impersonate.pro>`_. See :do
    "Chrome", "152", "Windows 10", "``chrome152``", "``curl_chrome152``", "Yes"
    "Chrome", "152", "macOS 26.0", "``chrome152_macos``", "``curl_chrome152_macos``", "Yes"
    "Chrome", "154", "macOS 26.0", "``chrome154``", "``curl_chrome154``", "Yes"
+   "Chrome", "159.0.8154.113", "Windows 10/11", "``chrome159``", "``curl_chrome159``", ""
    "Chrome", "99", "Android 12", "``chrome99_android``", "``curl_chrome99_android``", ""
    "Chrome", "131", "Android 14", "``chrome131_android``", "``curl_chrome131_android``", ""
    "Edge", "99", "Windows 10", "``edge99``", "``curl_edge99``", ""
    "Edge", "101", "Windows 10", "``edge101``", "``curl_edge101``", ""
+   "Edge", "159.0.4402.70", "Windows 10/11", "``edge159``", "``curl_edge159``", ""
    "Safari", "15.3", "macOS Big Sur", "``safari153``", "``curl_safari153``", ""
    "Safari", "15.5", "macOS Monterey", "``safari155``", "``curl_safari155``", ""
    "Safari", "17.0", "macOS Sonoma", "``safari170``", "``curl_safari170``", ""
@@ -55,7 +57,16 @@ extended list as an API on `impersonate.pro <https://impersonate.pro>`_. See :do
    "Firefox", "154.0", "Windows 10", "``firefox154``", "``curl_firefox154``", ""
    "Firefox", "155.0", "Windows 10", "``firefox155``", "``curl_firefox155``", ""
    "Firefox", "160.0", "Windows 10", "``firefox160``", "``curl_firefox160``", ""
+   "Firefox", "162.0.1", "Windows 10/11", "``firefox162``", "``curl_firefox162``", ""
    "Tor", "14.5", "macOS Sonoma", "``tor145``", "``curl_tor145``", ""
+
+The ``chrome159``, ``edge159``, and ``firefox162`` Windows desktop profiles
+were captured on December 18, 2026. Their source bundle is
+``profiles/windows-20261218.json``. It contains the exact browser versions,
+official download sources, executable hashes, and two independent TCP TLS and
+HTTP/2 captures per browser. They do not include dedicated HTTP/3 fingerprints;
+HTTP/3 support in the binary is not a claim of matching these browsers.
+Chrome and Edge intentionally use different trust-anchor and Accept settings.
 
 Notes:
 

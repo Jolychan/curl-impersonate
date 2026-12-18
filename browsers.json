@@ -120,6 +120,36 @@
             },
             "binary": "curl-impersonate",
             "wrapper_script": "curl_safari15_5"
+        },
+        {
+            "name": "chrome159",
+            "browser": {
+                "name": "chrome",
+                "version": "159.0.8154.113",
+                "os": "win10"
+            },
+            "binary": "curl-impersonate",
+            "wrapper_script": "curl_chrome159"
+        },
+        {
+            "name": "edge159",
+            "browser": {
+                "name": "edge",
+                "version": "159.0.4402.70",
+                "os": "win10"
+            },
+            "binary": "curl-impersonate",
+            "wrapper_script": "curl_edge159"
+        },
+        {
+            "name": "firefox162",
+            "browser": {
+                "name": "firefox",
+                "version": "162.0.1",
+                "os": "win10"
+            },
+            "binary": "curl-impersonate",
+            "wrapper_script": "curl_firefox162"
         }
     ]
 }

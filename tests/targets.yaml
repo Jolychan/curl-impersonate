@@ -342,3 +342,27 @@
   - CURL_IMPERSONATE: firefox160
   - libcurl-impersonate
   - firefox160
+- - curl_chrome159
+  - null
+  - null
+  - chrome159
+- - minicurl
+  - CURL_IMPERSONATE: chrome159
+  - libcurl-impersonate
+  - chrome159
+- - curl_edge159
+  - null
+  - null
+  - edge159
+- - minicurl
+  - CURL_IMPERSONATE: edge159
+  - libcurl-impersonate
+  - edge159
+- - curl_firefox162
+  - null
+  - null
+  - firefox162
+- - minicurl
+  - CURL_IMPERSONATE: firefox162
+  - libcurl-impersonate
+  - firefox162

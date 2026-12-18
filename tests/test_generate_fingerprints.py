@@ -485,7 +485,9 @@ def test_csv_batch_cli(tmp_path, profile):
     assert '.alias = "old"' not in source.read_text()
     assert source.read_text().index('"alpha"') < source.read_text().index('"keep"') < source.read_text().index('"zeta"')
     for target, version in (("alpha", "2"), ("zeta", "1")):
-        assert (tmp_path / "bin" / f"curl_{target}").exists()
+        wrapper = (tmp_path / "bin" / f"curl_{target}").read_bytes()
+        assert wrapper.startswith(b"#!/bin/sh\n")
+        assert b"\r" not in wrapper
         assert (tmp_path / "win" / f"curl_{target}.bat").exists()
         signature = yaml.safe_load((tmp_path / "signatures" / f"{target}.yaml").read_text())
         assert signature["browser"]["target"] == target

@@ -644,7 +644,8 @@ def main():
             wrapper.write_text(
                 '#!/bin/sh\n\n# Find the directory of this script\n'
                 'dir=${0%/*}\n\n'
-                f'exec "$dir/curl-impersonate" --compressed --impersonate "{target}" "$@"\n'
+                f'exec "$dir/curl-impersonate" --compressed --impersonate "{target}" "$@"\n',
+                encoding="utf-8", newline="\n",
             )
             wrapper.chmod(wrapper.stat().st_mode | 0o111)
             (args.windows_wrapper_dir / f"curl_{target}.bat").write_text(

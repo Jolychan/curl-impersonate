@@ -1,0 +1,3 @@
+# Keep POSIX wrappers executable by Linux/WSL after a Windows checkout.
+bin/curl_* text eol=lf
+win/bin/*.bat text eol=crlf
