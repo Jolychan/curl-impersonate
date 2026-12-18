@@ -4,6 +4,11 @@
 > `chrome159`, `edge159`, and `firefox162`. See [capture provenance and regeneration](profiles/README.md).
 > These three profiles cover TCP TLS and HTTP/2, not dedicated HTTP/3 fingerprints.
 
+> **Automatic local Edge:** use `curl_edge_auto` to discover/capture/cache the installed
+> Windows Edge and apply its fingerprint at runtime; failures fall back to bundled
+> `edge159`. No per-version profile edits or DLL rebuilds are required for supported
+> protocol features. See [setup, DLL/Python usage, and limitations](docs/edge-auto.md).
+
 [![Build and test](https://github.com/lexiforest/curl-impersonate/actions/workflows/test.yml/badge.svg)](https://github.com/lexiforest/curl-impersonate/actions/workflows/test.yml)
 [![Docker images](https://github.com/lexiforest/curl-impersonate/actions/workflows/build-docker.yml/badge.svg)](https://github.com/lexiforest/curl-impersonate/actions/workflows/build-docker.yml)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lexiforest/curl-impersonate/blob/main/curl_impersonate_playground.ipynb)

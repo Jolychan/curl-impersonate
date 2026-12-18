@@ -74,7 +74,11 @@ jobs:
 
       - name: Verify desktop browser captures and generated profiles
         working-directory: tests
-        run: python -m pytest test_desktop_profiles.py -q
+        run: python -m pytest test_desktop_profiles.py test_edge_auto.py -k "not real and not dll_invalid" -q
+
+      - name: Smoke-test dynamic Edge CLI TLS options
+        working-directory: tests
+        run: python -m pytest test_edge_auto.py::test_runtime_cli_real_tls --install-dir ../packages -v
 
       - name: Smoke-test recent browser TLS fingerprints
         working-directory: tests

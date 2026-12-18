@@ -1,0 +1,10 @@
+#!/bin/sh
+# Prefer the installed helper; also work directly from a source checkout.
+dir=${0%/*}
+helper="$dir/curl_edge_auto.py"
+[ -f "$helper" ] || helper="$dir/../scripts/curl_edge_auto.py"
+if command -v python3 >/dev/null 2>&1; then
+  exec python3 "$helper" --edge-auto-curl "$dir/curl-impersonate" "$@"
+fi
+printf '%s\n' '[edge-auto] Python unavailable; fallback edge159' >&2
+exec "$dir/curl-impersonate" --disable --impersonate edge159 --compressed "$@"

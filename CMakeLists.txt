@@ -804,6 +804,11 @@ if(_curl_wrapper_scripts)
   install(PROGRAMS ${_curl_wrapper_scripts} DESTINATION ${CMAKE_INSTALL_BINDIR})
 endif()
 
+# Runtime Edge discovery is optional; no Python dependency is linked into curl.
+install(FILES "${CMAKE_SOURCE_DIR}/scripts/curl_edge_auto.py"
+              "${CMAKE_SOURCE_DIR}/scripts/edge-auto-requirements.txt"
+        DESTINATION ${CMAKE_INSTALL_BINDIR})
+
 # Release workflows collect licenses separately from installation.
 configure_file(
   "${CMAKE_SOURCE_DIR}/cmake/CollectLicenses.cmake.in"
